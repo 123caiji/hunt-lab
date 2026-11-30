@@ -1,27 +1,82 @@
 {
-  "generatedAt": "2026-11-23T01:13:03.547Z",
+  "generatedAt": "2026-11-30T02:17:45.858Z",
   "targets": 9,
-  "reachable": 5,
-  "findings": 14,
+  "reachable": 7,
+  "findings": 22,
   "results": [
     {
       "host": "scanme.nmap.org",
       "url": "http://scanme.nmap.org/",
-      "ms": 289,
-      "ok": false,
-      "error": "fetch failed (ETIMEDOUT)"
+      "status": 200,
+      "ms": 142,
+      "title": "Go ahead and ScanMe!",
+      "server": "Apache/2.4.7 (Ubuntu)",
+      "missingHeaders": [
+        "strict-transport-security",
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy"
+      ],
+      "banner": [
+        "server: Apache/2.4.7 (Ubuntu)"
+      ],
+      "ok": true,
+      "nuclei": [
+        {
+          "template": "apache-mod-negotiation-listing",
+          "severity": "low",
+          "matched": "http://scanme.nmap.org/index"
+        },
+        {
+          "template": "ssh-diffie-hellman-logjam",
+          "severity": "low",
+          "matched": "scanme.nmap.org:22"
+        },
+        {
+          "template": "ssh-sha1-hmac-algo",
+          "severity": "info",
+          "matched": "scanme.nmap.org:22"
+        },
+        {
+          "template": "ssh-cbc-mode-ciphers",
+          "severity": "low",
+          "matched": "scanme.nmap.org:22"
+        },
+        {
+          "template": "ssh-weak-algo-supported",
+          "severity": "medium",
+          "matched": "scanme.nmap.org:22"
+        },
+        {
+          "template": "ssh-weak-mac-algo",
+          "severity": "low",
+          "matched": "scanme.nmap.org:22"
+        },
+        {
+          "template": "ssh-weakkey-exchange-algo",
+          "severity": "low",
+          "matched": "scanme.nmap.org:22"
+        },
+        {
+          "template": "http-missing-security-headers",
+          "severity": "info",
+          "matched": "http://scanme.nmap.org/"
+        }
+      ]
     },
     {
       "host": "scanme.nmap.org",
       "url": "https://scanme.nmap.org/",
-      "ms": 78,
+      "ms": 70,
       "ok": false,
       "error": "fetch failed (ECONNREFUSED)"
     },
     {
       "host": "testphp.vulnweb.com",
       "url": "http://testphp.vulnweb.com/",
-      "ms": 10495,
+      "ms": 10497,
       "ok": false,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     },
@@ -29,7 +84,7 @@
       "host": "testasp.vulnweb.com",
       "url": "http://testasp.vulnweb.com/",
       "status": 200,
-      "ms": 144,
+      "ms": 267,
       "title": "acuforum forums",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
@@ -47,12 +102,12 @@
       "ok": true,
       "nuclei": [
         {
-          "template": "cookies-without-httponly",
+          "template": "cookies-without-secure",
           "severity": "info",
           "matched": "testasp.vulnweb.com"
         },
         {
-          "template": "cookies-without-secure",
+          "template": "cookies-without-httponly",
           "severity": "info",
           "matched": "testasp.vulnweb.com"
         },
@@ -72,7 +127,7 @@
       "host": "testaspnet.vulnweb.com",
       "url": "http://testaspnet.vulnweb.com/",
       "status": 200,
-      "ms": 247,
+      "ms": 218,
       "title": "acublog news",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
@@ -101,12 +156,12 @@
           "matched": "testaspnet.vulnweb.com"
         },
         {
-          "template": "http-missing-security-headers",
+          "template": "missing-cookie-samesite-strict",
           "severity": "info",
           "matched": "http://testaspnet.vulnweb.com/"
         },
         {
-          "template": "missing-cookie-samesite-strict",
+          "template": "http-missing-security-headers",
           "severity": "info",
           "matched": "http://testaspnet.vulnweb.com/"
         }
@@ -116,7 +171,7 @@
       "host": "public-firing-range.appspot.com",
       "url": "https://public-firing-range.appspot.com/",
       "status": 200,
-      "ms": 81,
+      "ms": 154,
       "title": "Firing Range",
       "server": "Google Frontend",
       "missingHeaders": [
@@ -131,13 +186,19 @@
         "server: Google Frontend"
       ],
       "ok": true,
-      "nuclei": []
+      "nuclei": [
+        {
+          "template": "http-missing-security-headers",
+          "severity": "info",
+          "matched": "https://public-firing-range.appspot.com/"
+        }
+      ]
     },
     {
       "host": "ginandjuice.shop",
       "url": "https://ginandjuice.shop/",
       "status": 200,
-      "ms": 426,
+      "ms": 441,
       "title": "Home - Gin &amp; Juice Shop",
       "server": null,
       "missingHeaders": [
@@ -151,22 +212,27 @@
       "ok": true,
       "nuclei": [
         {
-          "template": "cookies-without-secure",
-          "severity": "info",
-          "matched": "ginandjuice.shop"
-        },
-        {
           "template": "cookies-without-httponly",
           "severity": "info",
           "matched": "ginandjuice.shop"
         },
         {
-          "template": "missing-cookie-samesite-strict",
+          "template": "cookies-without-secure",
+          "severity": "info",
+          "matched": "ginandjuice.shop"
+        },
+        {
+          "template": "jwk-json-leak",
+          "severity": "info",
+          "matched": "https://ginandjuice.shop/.well-known/jwks.json"
+        },
+        {
+          "template": "http-missing-security-headers",
           "severity": "info",
           "matched": "https://ginandjuice.shop/"
         },
         {
-          "template": "http-missing-security-headers",
+          "template": "missing-cookie-samesite-strict",
           "severity": "info",
           "matched": "https://ginandjuice.shop/"
         }
@@ -176,9 +242,9 @@
       "host": "pentest-ground.com",
       "url": "https://pentest-ground.com/",
       "status": 200,
-      "ms": 347,
+      "ms": 464,
       "title": "Pentest-Ground",
-      "server": "nginx/1.31.9",
+      "server": "nginx/1.31.10",
       "missingHeaders": [
         "strict-transport-security",
         "content-security-policy",
@@ -188,28 +254,39 @@
         "permissions-policy"
       ],
       "banner": [
-        "server: nginx/1.31.9"
+        "server: nginx/1.31.10"
       ],
       "ok": true,
       "nuclei": [
         {
-          "template": "missing-sri",
-          "severity": "info",
-          "matched": "https://pentest-ground.com/"
-        },
-        {
-          "template": "http-missing-security-headers",
-          "severity": "info",
-          "matched": "https://pentest-ground.com/"
+          "note": "总时间预算用完，本轮跳过"
         }
       ]
     },
     {
       "host": "demo.testfire.net",
       "url": "http://demo.testfire.net/",
-      "ms": 30,
-      "ok": false,
-      "error": "fetch failed (ECONNREFUSED)"
+      "status": 200,
+      "ms": 70,
+      "title": "Altoro Mutual",
+      "server": "Apache-Coyote/1.1",
+      "missingHeaders": [
+        "strict-transport-security",
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy"
+      ],
+      "banner": [
+        "server: Apache-Coyote/1.1"
+      ],
+      "ok": true,
+      "nuclei": [
+        {
+          "note": "总时间预算用完，本轮跳过"
+        }
+      ]
     }
   ]
 }
