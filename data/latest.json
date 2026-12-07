@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-30T02:17:45.858Z",
+  "generatedAt": "2026-12-07T02:08:38.715Z",
   "targets": 9,
-  "reachable": 7,
-  "findings": 22,
+  "reachable": 6,
+  "findings": 16,
   "results": [
     {
       "host": "scanme.nmap.org",
       "url": "http://scanme.nmap.org/",
       "status": 200,
-      "ms": 142,
+      "ms": 194,
       "title": "Go ahead and ScanMe!",
       "server": "Apache/2.4.7 (Ubuntu)",
       "missingHeaders": [
@@ -30,8 +30,8 @@
           "matched": "http://scanme.nmap.org/index"
         },
         {
-          "template": "ssh-diffie-hellman-logjam",
-          "severity": "low",
+          "template": "ssh-weak-algo-supported",
+          "severity": "medium",
           "matched": "scanme.nmap.org:22"
         },
         {
@@ -40,13 +40,13 @@
           "matched": "scanme.nmap.org:22"
         },
         {
-          "template": "ssh-cbc-mode-ciphers",
+          "template": "ssh-diffie-hellman-logjam",
           "severity": "low",
           "matched": "scanme.nmap.org:22"
         },
         {
-          "template": "ssh-weak-algo-supported",
-          "severity": "medium",
+          "template": "ssh-cbc-mode-ciphers",
+          "severity": "low",
           "matched": "scanme.nmap.org:22"
         },
         {
@@ -69,23 +69,23 @@
     {
       "host": "scanme.nmap.org",
       "url": "https://scanme.nmap.org/",
-      "ms": 70,
+      "ms": 92,
       "ok": false,
       "error": "fetch failed (ECONNREFUSED)"
     },
     {
       "host": "testphp.vulnweb.com",
       "url": "http://testphp.vulnweb.com/",
-      "ms": 10497,
+      "ms": 10493,
       "ok": false,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     },
     {
       "host": "testasp.vulnweb.com",
       "url": "http://testasp.vulnweb.com/",
-      "status": 200,
-      "ms": 267,
-      "title": "acuforum forums",
+      "status": 500,
+      "ms": 213,
+      "title": "500 - Internal server error.",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
         "strict-transport-security",
@@ -99,36 +99,14 @@
         "server: Microsoft-IIS/8.5",
         "x-powered-by: ASP.NET"
       ],
-      "ok": true,
-      "nuclei": [
-        {
-          "template": "cookies-without-secure",
-          "severity": "info",
-          "matched": "testasp.vulnweb.com"
-        },
-        {
-          "template": "cookies-without-httponly",
-          "severity": "info",
-          "matched": "testasp.vulnweb.com"
-        },
-        {
-          "template": "http-missing-security-headers",
-          "severity": "info",
-          "matched": "http://testasp.vulnweb.com/"
-        },
-        {
-          "template": "missing-cookie-samesite-strict",
-          "severity": "info",
-          "matched": "http://testasp.vulnweb.com/"
-        }
-      ]
+      "ok": true
     },
     {
       "host": "testaspnet.vulnweb.com",
       "url": "http://testaspnet.vulnweb.com/",
-      "status": 200,
-      "ms": 218,
-      "title": "acublog news",
+      "status": 500,
+      "ms": 267,
+      "title": "No error message available, result code: E_FAIL(0x80004005).",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
         "strict-transport-security",
@@ -143,35 +121,13 @@
         "x-powered-by: ASP.NET",
         "x-aspnet-version: 2.0.50727"
       ],
-      "ok": true,
-      "nuclei": [
-        {
-          "template": "aspx-debug-mode",
-          "severity": "medium",
-          "matched": "http://testaspnet.vulnweb.com/Foobar-debug.aspx"
-        },
-        {
-          "template": "cookies-without-secure",
-          "severity": "info",
-          "matched": "testaspnet.vulnweb.com"
-        },
-        {
-          "template": "missing-cookie-samesite-strict",
-          "severity": "info",
-          "matched": "http://testaspnet.vulnweb.com/"
-        },
-        {
-          "template": "http-missing-security-headers",
-          "severity": "info",
-          "matched": "http://testaspnet.vulnweb.com/"
-        }
-      ]
+      "ok": true
     },
     {
       "host": "public-firing-range.appspot.com",
       "url": "https://public-firing-range.appspot.com/",
       "status": 200,
-      "ms": 154,
+      "ms": 71,
       "title": "Firing Range",
       "server": "Google Frontend",
       "missingHeaders": [
@@ -198,7 +154,7 @@
       "host": "ginandjuice.shop",
       "url": "https://ginandjuice.shop/",
       "status": 200,
-      "ms": 441,
+      "ms": 377,
       "title": "Home - Gin &amp; Juice Shop",
       "server": null,
       "missingHeaders": [
@@ -227,12 +183,12 @@
           "matched": "https://ginandjuice.shop/.well-known/jwks.json"
         },
         {
-          "template": "http-missing-security-headers",
+          "template": "missing-cookie-samesite-strict",
           "severity": "info",
           "matched": "https://ginandjuice.shop/"
         },
         {
-          "template": "missing-cookie-samesite-strict",
+          "template": "http-missing-security-headers",
           "severity": "info",
           "matched": "https://ginandjuice.shop/"
         }
@@ -242,7 +198,7 @@
       "host": "pentest-ground.com",
       "url": "https://pentest-ground.com/",
       "status": 200,
-      "ms": 464,
+      "ms": 305,
       "title": "Pentest-Ground",
       "server": "nginx/1.31.10",
       "missingHeaders": [
@@ -259,34 +215,23 @@
       "ok": true,
       "nuclei": [
         {
-          "note": "总时间预算用完，本轮跳过"
+          "template": "http-missing-security-headers",
+          "severity": "info",
+          "matched": "https://pentest-ground.com/"
+        },
+        {
+          "template": "missing-sri",
+          "severity": "info",
+          "matched": "https://pentest-ground.com/"
         }
       ]
     },
     {
       "host": "demo.testfire.net",
       "url": "http://demo.testfire.net/",
-      "status": 200,
-      "ms": 70,
-      "title": "Altoro Mutual",
-      "server": "Apache-Coyote/1.1",
-      "missingHeaders": [
-        "strict-transport-security",
-        "content-security-policy",
-        "x-frame-options",
-        "x-content-type-options",
-        "referrer-policy",
-        "permissions-policy"
-      ],
-      "banner": [
-        "server: Apache-Coyote/1.1"
-      ],
-      "ok": true,
-      "nuclei": [
-        {
-          "note": "总时间预算用完，本轮跳过"
-        }
-      ]
+      "ms": 82,
+      "ok": false,
+      "error": "fetch failed (ECONNREFUSED)"
     }
   ]
 }
