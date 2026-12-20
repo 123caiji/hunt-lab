@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:13:58.923Z",
+  "generatedAt": "2026-12-20T23:54:58.548Z",
   "targets": 9,
   "reachable": 6,
   "findings": 12,
@@ -7,21 +7,21 @@
     {
       "host": "scanme.nmap.org",
       "url": "http://scanme.nmap.org/",
-      "ms": 279,
+      "ms": 284,
       "ok": false,
       "error": "fetch failed (ETIMEDOUT)"
     },
     {
       "host": "scanme.nmap.org",
       "url": "https://scanme.nmap.org/",
-      "ms": 271,
+      "ms": 278,
       "ok": false,
       "error": "fetch failed (ETIMEDOUT)"
     },
     {
       "host": "testphp.vulnweb.com",
       "url": "http://testphp.vulnweb.com/",
-      "ms": 10496,
+      "ms": 10497,
       "ok": false,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     },
@@ -29,7 +29,7 @@
       "host": "testasp.vulnweb.com",
       "url": "http://testasp.vulnweb.com/",
       "status": 500,
-      "ms": 79,
+      "ms": 149,
       "title": "500 - Internal server error.",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
@@ -50,8 +50,8 @@
       "host": "testaspnet.vulnweb.com",
       "url": "http://testaspnet.vulnweb.com/",
       "status": 500,
-      "ms": 79,
-      "title": "No error message available, result code: E_FAIL(0x80004005).",
+      "ms": 157,
+      "title": "Login failed for user 'acunetix'.",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
         "strict-transport-security",
@@ -72,7 +72,7 @@
       "host": "public-firing-range.appspot.com",
       "url": "https://public-firing-range.appspot.com/",
       "status": 200,
-      "ms": 119,
+      "ms": 147,
       "title": "Firing Range",
       "server": "Google Frontend",
       "missingHeaders": [
@@ -99,7 +99,7 @@
       "host": "ginandjuice.shop",
       "url": "https://ginandjuice.shop/",
       "status": 200,
-      "ms": 545,
+      "ms": 512,
       "title": "Home - Gin &amp; Juice Shop",
       "server": null,
       "missingHeaders": [
@@ -113,19 +113,19 @@
       "ok": true,
       "nuclei": [
         {
-          "template": "cookies-without-secure",
-          "severity": "info",
-          "matched": "ginandjuice.shop"
-        },
-        {
           "template": "cookies-without-httponly",
           "severity": "info",
           "matched": "ginandjuice.shop"
         },
         {
-          "template": "jwk-json-leak",
+          "template": "cookies-without-secure",
           "severity": "info",
-          "matched": "https://ginandjuice.shop/.well-known/jwks.json"
+          "matched": "ginandjuice.shop"
+        },
+        {
+          "template": "http-missing-security-headers",
+          "severity": "info",
+          "matched": "https://ginandjuice.shop/"
         },
         {
           "template": "missing-cookie-samesite-strict",
@@ -133,9 +133,9 @@
           "matched": "https://ginandjuice.shop/"
         },
         {
-          "template": "http-missing-security-headers",
+          "template": "jwk-json-leak",
           "severity": "info",
-          "matched": "https://ginandjuice.shop/"
+          "matched": "https://ginandjuice.shop/.well-known/jwks.json"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "host": "pentest-ground.com",
       "url": "https://pentest-ground.com/",
       "status": 200,
-      "ms": 439,
+      "ms": 510,
       "title": "Pentest-Ground",
       "server": "nginx/1.31.10",
       "missingHeaders": [
@@ -160,12 +160,12 @@
       "ok": true,
       "nuclei": [
         {
-          "template": "http-missing-security-headers",
+          "template": "missing-sri",
           "severity": "info",
           "matched": "https://pentest-ground.com/"
         },
         {
-          "template": "missing-sri",
+          "template": "http-missing-security-headers",
           "severity": "info",
           "matched": "https://pentest-ground.com/"
         }
@@ -175,7 +175,7 @@
       "host": "demo.testfire.net",
       "url": "http://demo.testfire.net/",
       "status": 200,
-      "ms": 130,
+      "ms": 125,
       "title": "Altoro Mutual",
       "server": "Apache-Coyote/1.1",
       "missingHeaders": [
