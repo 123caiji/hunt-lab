@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:54:58.548Z",
+  "generatedAt": "2026-12-28T00:20:07.143Z",
   "targets": 9,
   "reachable": 6,
   "findings": 12,
@@ -7,21 +7,21 @@
     {
       "host": "scanme.nmap.org",
       "url": "http://scanme.nmap.org/",
-      "ms": 284,
+      "ms": 287,
       "ok": false,
       "error": "fetch failed (ETIMEDOUT)"
     },
     {
       "host": "scanme.nmap.org",
       "url": "https://scanme.nmap.org/",
-      "ms": 278,
+      "ms": 277,
       "ok": false,
       "error": "fetch failed (ETIMEDOUT)"
     },
     {
       "host": "testphp.vulnweb.com",
       "url": "http://testphp.vulnweb.com/",
-      "ms": 10497,
+      "ms": 10494,
       "ok": false,
       "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)"
     },
@@ -29,7 +29,7 @@
       "host": "testasp.vulnweb.com",
       "url": "http://testasp.vulnweb.com/",
       "status": 500,
-      "ms": 149,
+      "ms": 59,
       "title": "500 - Internal server error.",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
@@ -50,8 +50,8 @@
       "host": "testaspnet.vulnweb.com",
       "url": "http://testaspnet.vulnweb.com/",
       "status": 500,
-      "ms": 157,
-      "title": "Login failed for user 'acunetix'.",
+      "ms": 70,
+      "title": "No error message available, result code: E_FAIL(0x80004005).",
       "server": "Microsoft-IIS/8.5",
       "missingHeaders": [
         "strict-transport-security",
@@ -72,7 +72,7 @@
       "host": "public-firing-range.appspot.com",
       "url": "https://public-firing-range.appspot.com/",
       "status": 200,
-      "ms": 147,
+      "ms": 506,
       "title": "Firing Range",
       "server": "Google Frontend",
       "missingHeaders": [
@@ -99,7 +99,7 @@
       "host": "ginandjuice.shop",
       "url": "https://ginandjuice.shop/",
       "status": 200,
-      "ms": 512,
+      "ms": 576,
       "title": "Home - Gin &amp; Juice Shop",
       "server": null,
       "missingHeaders": [
@@ -113,19 +113,14 @@
       "ok": true,
       "nuclei": [
         {
-          "template": "cookies-without-httponly",
-          "severity": "info",
-          "matched": "ginandjuice.shop"
-        },
-        {
           "template": "cookies-without-secure",
           "severity": "info",
           "matched": "ginandjuice.shop"
         },
         {
-          "template": "http-missing-security-headers",
+          "template": "cookies-without-httponly",
           "severity": "info",
-          "matched": "https://ginandjuice.shop/"
+          "matched": "ginandjuice.shop"
         },
         {
           "template": "missing-cookie-samesite-strict",
@@ -136,6 +131,11 @@
           "template": "jwk-json-leak",
           "severity": "info",
           "matched": "https://ginandjuice.shop/.well-known/jwks.json"
+        },
+        {
+          "template": "http-missing-security-headers",
+          "severity": "info",
+          "matched": "https://ginandjuice.shop/"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "host": "pentest-ground.com",
       "url": "https://pentest-ground.com/",
       "status": 200,
-      "ms": 510,
+      "ms": 423,
       "title": "Pentest-Ground",
       "server": "nginx/1.31.10",
       "missingHeaders": [
@@ -175,7 +175,7 @@
       "host": "demo.testfire.net",
       "url": "http://demo.testfire.net/",
       "status": 200,
-      "ms": 125,
+      "ms": 100,
       "title": "Altoro Mutual",
       "server": "Apache-Coyote/1.1",
       "missingHeaders": [
@@ -194,7 +194,7 @@
         {
           "template": "swagger-api",
           "severity": "info",
-          "matched": "http://demo.testfire.net//swagger/index.html"
+          "matched": "http://demo.testfire.net//swagger/swagger-ui.js"
         },
         {
           "template": "cookies-without-secure",
